@@ -1,13 +1,5 @@
-from sklearn.multiclass import OneVsOneClassifier, OneVsRestClassifier
-
 from src.data import load_dataset, remove_duplicates, split_data
-from src.rbf_svm import build_pipeline, run_experiment
-
-
-def test_pipeline_strategy():
-    assert isinstance(build_pipeline("ovr").named_steps["clf"], OneVsRestClassifier)
-    assert isinstance(build_pipeline("ovo").named_steps["clf"], OneVsOneClassifier)
-    assert build_pipeline("ovo").named_steps["clf"].estimator.kernel == "rbf"
+from src.rbf_svm import run_experiment
 
 
 def test_run_experiment_small():
@@ -21,6 +13,7 @@ def test_run_experiment_small():
     assert [r["strategy"] for r in results] == ["ovr", "ovo"]
     assert set(results[0]["best_params"]) == {"C", "gamma"}
     for r in results:
+        assert r["model"] == "rbf"
         assert 0 <= r["accuracy"] <= 1
         assert r["train_time"] > 0
     assert len(best_model.predict(X_test)) == len(X_test)

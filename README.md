@@ -47,15 +47,16 @@ python -m pytest
 ## Proje yapısı
 
 ```
-main.py              deneyi çalıştırır
-app/app.py           streamlit demo
-src/data.py          veri okuma, kopyaları silme, train/test split
-src/preprocessing.py metin temizleme, tf-idf
-src/evaluate.py      metrikler, confusion matrix
-src/linear_svm.py    linear svm deneyi
-src/rbf_svm.py       rbf svm deneyi
-notebooks/           eda ve karşılaştırma
-tests/               testler
+main.py               deneyi çalıştırır
+app/app.py            streamlit demo
+src/data.py           veri okuma, kopyaları silme, train/test split
+src/preprocessing.py  metin temizleme, tf-idf
+src/evaluate.py       metrikler, confusion matrix
+src/svm_experiment.py iki kernel için ortak grid search
+src/linear_svm.py     linear svm parametreleri
+src/rbf_svm.py        rbf svm parametreleri
+notebooks/            eda ve karşılaştırma
+tests/                testler
 ```
 
 ## Sonuçlar
