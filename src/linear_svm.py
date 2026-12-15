@@ -9,7 +9,8 @@ from src.evaluate import evaluate_model
 from src.preprocessing import build_tfidf
 
 # log ölçekte, küçük C = geniş margin, büyük C = train'e sıkı uyum
-C_VALUES = [0.01, 0.1, 1, 10, 100]
+# rbf ile aynı aralık, 0.01'de cv f1 0.077 çıkıyordu o yüzden çıkardık
+C_VALUES = [0.1, 1, 10, 100]
 
 
 def run_experiment(X_train, X_test, y_train, y_test):

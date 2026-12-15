@@ -1,0 +1,13 @@
+rbf SVM (ovo)
+
+               precision    recall  f1-score   support
+
+     business     1.0000    0.9703    0.9849       101
+entertainment     0.9865    0.9865    0.9865        74
+     politics     0.9756    0.9877    0.9816        81
+        sport     1.0000    0.9901    0.9950       101
+         tech     0.9583    1.0000    0.9787        69
+
+     accuracy                         0.9859       426
+    macro avg     0.9841    0.9869    0.9854       426
+ weighted avg     0.9863    0.9859    0.9860       426
