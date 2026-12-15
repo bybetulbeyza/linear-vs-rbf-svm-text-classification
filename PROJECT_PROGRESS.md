@@ -28,7 +28,7 @@ Herkes kendi tablosunu güncelliyor.
 | Metrikler, confusion matrix | `src/evaluate.py`, `tests/test_evaluate.py` | bitti |
 | RBF SVM (C ve gamma araması, OvR/OvO) | `src/rbf_svm.py`, `tests/test_rbf_svm.py` | bitti |
 | Demo (Streamlit) | `app/app.py` | bitti |
-| README | `README.md` | |
+| README | `README.md` | bitti |
 | Rapor: TF-IDF, SVM/RBF teorisi, metrikler, sonuç | | |
 
 Sunumu birlikte hazırlayacağız, birbirimizin kodunu da kontrol edeceğiz.
@@ -96,3 +96,4 @@ main.py sonuçları `results/` klasörüne, modelleri `models/` klasörüne kayd
 | 15.12.2026 | İrem | linear_svm.py ve testleri eklendi |
 | 15.12.2026 | İrem | main.py eklendi |
 | 15.12.2026 | Betül | Streamlit demo eklendi, requirements güncellendi |
+| 15.12.2026 | Betül | README eklendi |
