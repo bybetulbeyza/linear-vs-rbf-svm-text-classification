@@ -26,7 +26,7 @@ Herkes kendi tablosunu güncelliyor.
 | Proje yapısı, veri, requirements | `data/raw/`, `requirements.txt` | bitti |
 | Metin temizleme, TF-IDF | `src/preprocessing.py`, `tests/test_preprocessing.py` | bitti |
 | Metrikler, confusion matrix | `src/evaluate.py`, `tests/test_evaluate.py` | bitti |
-| RBF SVM (C ve gamma araması, OvR/OvO) | `src/rbf_svm.py`, `tests/test_rbf_svm.py` | |
+| RBF SVM (C ve gamma araması, OvR/OvO) | `src/rbf_svm.py`, `tests/test_rbf_svm.py` | bitti |
 | Demo (Streamlit) | `app/app.py` | |
 | README | `README.md` | |
 | Rapor: TF-IDF, SVM/RBF teorisi, metrikler, sonuç | | |
@@ -92,3 +92,4 @@ main.py sonuçları `results/` klasörüne, modelleri `models/` klasörüne kayd
 | 15.12.2026 | Betül | preprocessing.py ve testleri eklendi |
 | 15.12.2026 | Betül | evaluate.py ve testleri eklendi, plan teslim koşullarına göre güncellendi |
 | 15.12.2026 | İrem | EDA notebook'u eklendi |
+| 15.12.2026 | Betül | rbf_svm.py ve testleri eklendi |
