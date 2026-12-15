@@ -23,7 +23,7 @@ Her kişi yalnızca kendi bölümündeki satırları günceller.
 | # | Görev | Dosyalar | Durum |
 |---|---|---|---|
 | B0 | Proje yapısı, ham veri, bağımlılıklar | `data/raw/`, `requirements.txt` | ✅ |
-| B1 | Metin temizleme ve TF-IDF ayarları | `src/preprocessing.py`, `tests/test_preprocessing.py` | ⬜ |
+| B1 | Metin temizleme ve TF-IDF ayarları | `src/preprocessing.py`, `tests/test_preprocessing.py` | ✅ |
 | B2 | Değerlendirme metrikleri ve confusion matrix | `src/evaluate.py`, `tests/test_evaluate.py` | ⬜ |
 | B3 | RBF SVM: C × gamma araması, OvR / OvO karşılaştırması | `notebooks/03_rbf_svm.ipynb`, `results/rbf_*` | ⬜ |
 | B4 | README: kurulum, yöntem, sonuçlar | `README.md` | ⬜ |
@@ -72,3 +72,4 @@ plot_confusion_matrix(y_true, y_pred, labels, title, save_path=None)
 | 03.12.2026 | Betül | Proje klasör yapısı ve ham veri eklendi |
 | 15.12.2026 | Betül | Bağımlılıklar ve görev dağılımı eklendi |
 | 15.12.2026 | İrem | Veri okuma, kopya temizliği ve train/test bölme (`src/data.py`) ile testleri eklendi |
+| 15.12.2026 | Betül | Metin temizleme ve TF-IDF ayarları (`src/preprocessing.py`) ile testleri eklendi |
