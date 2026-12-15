@@ -16,7 +16,7 @@ Herkes kendi tablosunu güncelliyor.
 | EDA | `notebooks/01_eda.ipynb` | bitti |
 | Linear SVM (C araması, OvR/OvO) | `src/linear_svm.py`, `tests/test_linear_svm.py` | bitti |
 | main.py | `main.py` | bitti |
-| Linear - RBF karşılaştırma | `notebooks/02_comparison.ipynb` | |
+| Linear - RBF karşılaştırma | `notebooks/02_comparison.ipynb` | bitti |
 | Rapor: veri, EDA, Linear SVM, karşılaştırma | | |
 
 ### Betül
@@ -98,3 +98,4 @@ main.py sonuçları `results/` klasörüne, modelleri `models/` klasörüne kayd
 | 15.12.2026 | Betül | Streamlit demo eklendi, requirements güncellendi |
 | 15.12.2026 | Betül | README eklendi |
 | 15.12.2026 | Betül | RBF gamma aralığına 0.001 eklendi |
+| 15.12.2026 | İrem | Karşılaştırma notebook'u eklendi, results/ yeni gamma aralığıyla güncellendi |
