@@ -14,7 +14,7 @@ Herkes kendi tablosunu güncelliyor.
 |---|---|---|
 | Veri okuma, kopyaları silme, train/test split | `src/data.py`, `tests/test_data.py` | bitti |
 | EDA | `notebooks/01_eda.ipynb` | bitti |
-| Linear SVM (C araması, OvR/OvO) | `src/linear_svm.py`, `tests/test_linear_svm.py` | |
+| Linear SVM (C araması, OvR/OvO) | `src/linear_svm.py`, `tests/test_linear_svm.py` | bitti |
 | main.py | `main.py` | |
 | Linear - RBF karşılaştırma | `notebooks/02_comparison.ipynb` | |
 | Rapor: veri, EDA, Linear SVM, karşılaştırma | | |
@@ -93,3 +93,4 @@ main.py sonuçları `results/` klasörüne, modelleri `models/` klasörüne kayd
 | 15.12.2026 | Betül | evaluate.py ve testleri eklendi, plan teslim koşullarına göre güncellendi |
 | 15.12.2026 | İrem | EDA notebook'u eklendi |
 | 15.12.2026 | Betül | rbf_svm.py ve testleri eklendi |
+| 15.12.2026 | İrem | linear_svm.py ve testleri eklendi |
