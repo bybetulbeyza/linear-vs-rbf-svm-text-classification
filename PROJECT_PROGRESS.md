@@ -97,3 +97,4 @@ main.py sonuçları `results/` klasörüne, modelleri `models/` klasörüne kayd
 | 15.12.2026 | İrem | main.py eklendi |
 | 15.12.2026 | Betül | Streamlit demo eklendi, requirements güncellendi |
 | 15.12.2026 | Betül | README eklendi |
+| 15.12.2026 | Betül | RBF gamma aralığına 0.001 eklendi |
