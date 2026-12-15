@@ -11,6 +11,7 @@ def test_five_classes():
 def test_no_duplicates_left():
     df = remove_duplicates(load_dataset())
     assert df["text"].duplicated().sum() == 0
+    # 2225 dosya, 98 kopya
     assert len(df) == 2225 - 98
 
 
@@ -21,5 +22,6 @@ def test_split_keeps_class_ratios():
     train = y_train.value_counts(normalize=True)
     test = y_test.value_counts(normalize=True)
     assert len(X_train) + len(X_test) == len(df)
+    # oranlar tam tutmuyor, %1 fark sorun değil
     assert (train - full).abs().max() < 0.01
     assert (test - full).abs().max() < 0.01
