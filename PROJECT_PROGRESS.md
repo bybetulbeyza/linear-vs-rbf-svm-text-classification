@@ -12,7 +12,7 @@ Her kişi yalnızca kendi bölümündeki satırları günceller.
 
 | # | Görev | Dosyalar | Durum |
 |---|---|---|---|
-| İ1 | Veri okuma, kopya temizliği, train/test bölme | `src/data.py`, `tests/test_data.py` | ⬜ |
+| İ1 | Veri okuma, kopya temizliği, train/test bölme | `src/data.py`, `tests/test_data.py` | ✅ |
 | İ2 | Keşifsel veri analizi (sınıf dağılımı, metin uzunlukları, kopyalar) | `notebooks/01_eda.ipynb` | ⬜ |
 | İ3 | Linear SVM: C araması, OvR / OvO karşılaştırması | `notebooks/02_linear_svm.ipynb`, `results/linear_*` | ⬜ |
 | İ4 | Linear ve RBF sonuçlarının karşılaştırılması ve yorumu | `notebooks/04_comparison.ipynb` | ⬜ |
@@ -71,3 +71,4 @@ plot_confusion_matrix(y_true, y_pred, labels, title, save_path=None)
 |---|---|---|
 | 03.12.2026 | Betül | Proje klasör yapısı ve ham veri eklendi |
 | 15.12.2026 | Betül | Bağımlılıklar ve görev dağılımı eklendi |
+| 15.12.2026 | İrem | Veri okuma, kopya temizliği ve train/test bölme (`src/data.py`) ile testleri eklendi |
