@@ -8,7 +8,7 @@ from sklearn.svm import SVC
 from src.evaluate import evaluate_model
 from src.preprocessing import build_tfidf
 
-# tf-idf vektörleri normalize, iki haber arası uzaklık 0-2 arasında
+# tf-idf vektörleri normalize, iki haber arası uzaklığın karesi 0-2 arasında
 # o yüzden gamma için 0.001-10 aralığına bakıyoruz
 PARAM_GRID = {"C": [0.1, 1, 10, 100], "gamma": [0.001, 0.01, 0.1, 1, 10]}
 
