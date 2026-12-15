@@ -1,75 +1,93 @@
-# Proje İlerleme ve Görev Dağılımı
+# Proje Takip
 
-**Konu:** BBC haber metinlerinin (5 sınıf) SVM ile sınıflandırılması; Linear ve RBF kernel ile OvR ve OvO stratejilerinin karşılaştırılması.
+BBC haber verisi (5 sınıf) üzerinde SVM ile metin sınıflandırma. Linear ve RBF kernel, OvR ve OvO karşılaştırması.
 
-**Ekip:** İrem Yılmaz, Betül Beyza Demirel
+İrem Yılmaz, Betül Beyza Demirel
 
-## Görev Dağılımı
+## Görevler
 
-Her kişi yalnızca kendi bölümündeki satırları günceller.
+Herkes kendi tablosunu güncelliyor.
 
-### İrem Yılmaz
+### İrem
 
-| # | Görev | Dosyalar | Durum |
-|---|---|---|---|
-| İ1 | Veri okuma, kopya temizliği, train/test bölme | `src/data.py`, `tests/test_data.py` | ✅ |
-| İ2 | Keşifsel veri analizi (sınıf dağılımı, metin uzunlukları, kopyalar) | `notebooks/01_eda.ipynb` | ⬜ |
-| İ3 | Linear SVM: C araması, OvR / OvO karşılaştırması | `notebooks/02_linear_svm.ipynb`, `results/linear_*` | ⬜ |
-| İ4 | Linear ve RBF sonuçlarının karşılaştırılması ve yorumu | `notebooks/04_comparison.ipynb` | ⬜ |
-| İ5 | Betül'ün kodunun incelenmesi | — | ⬜ |
+| Görev | Dosya | Durum |
+|---|---|---|
+| Veri okuma, kopyaları silme, train/test split | `src/data.py`, `tests/test_data.py` | bitti |
+| EDA | `notebooks/01_eda.ipynb` | |
+| Linear SVM (C araması, OvR/OvO) | `src/linear_svm.py`, `tests/test_linear_svm.py` | |
+| main.py | `main.py` | |
+| Linear - RBF karşılaştırma | `notebooks/02_comparison.ipynb` | |
+| Rapor: veri, EDA, Linear SVM, karşılaştırma | | |
 
-### Betül Beyza Demirel
+### Betül
 
-| # | Görev | Dosyalar | Durum |
-|---|---|---|---|
-| B0 | Proje yapısı, ham veri, bağımlılıklar | `data/raw/`, `requirements.txt` | ✅ |
-| B1 | Metin temizleme ve TF-IDF ayarları | `src/preprocessing.py`, `tests/test_preprocessing.py` | ✅ |
-| B2 | Değerlendirme metrikleri ve confusion matrix | `src/evaluate.py`, `tests/test_evaluate.py` | ⬜ |
-| B3 | RBF SVM: C × gamma araması, OvR / OvO karşılaştırması | `notebooks/03_rbf_svm.ipynb`, `results/rbf_*` | ⬜ |
-| B4 | README: kurulum, yöntem, sonuçlar | `README.md` | ⬜ |
-| B5 | İrem'in kodunun incelenmesi | — | ⬜ |
+| Görev | Dosya | Durum |
+|---|---|---|
+| Proje yapısı, veri, requirements | `data/raw/`, `requirements.txt` | bitti |
+| Metin temizleme, TF-IDF | `src/preprocessing.py`, `tests/test_preprocessing.py` | bitti |
+| Metrikler, confusion matrix | `src/evaluate.py`, `tests/test_evaluate.py` | bitti |
+| RBF SVM (C ve gamma araması, OvR/OvO) | `src/rbf_svm.py`, `tests/test_rbf_svm.py` | |
+| Demo (Streamlit) | `app/app.py` | |
+| README | `README.md` | |
+| Rapor: TF-IDF, SVM/RBF teorisi, metrikler, sonuç | | |
 
-Durum: ⬜ başlanmadı · 🟨 devam ediyor · ✅ tamamlandı
+Sunumu birlikte hazırlayacağız, birbirimizin kodunu da kontrol edeceğiz.
 
-## Ortak Kararlar
+## Aldığımız kararlar
 
-- Birebir aynı haberler (98 adet) veri bölünmeden önce silinir.
-- Test oranı %20, `stratify` ile sınıf oranları korunur, `random_state=42`.
-- TF-IDF ve model aynı `Pipeline` içinde; vectorizer yalnızca eğitim verisine fit edilir.
-- İki kernel için de `SVC` kullanılır, böylece karşılaştırmada tek fark kernel olur.
-- Hiperparametre araması: `GridSearchCV`, 5 katlı `StratifiedKFold`, skor `f1_macro`.
-- OvR / OvO: aynı `SVC` modeli `OneVsRestClassifier` ve `OneVsOneClassifier` ile sarılır.
-- Raporlanan metrikler: accuracy, macro-F1, sınıf bazlı sonuçlar, confusion matrix, eğitim ve tahmin süresi.
+- 98 tane birebir aynı haber var, split'ten önce siliyoruz.
+- Test %20, stratify ile, random_state=42.
+- TF-IDF ve SVC aynı Pipeline'da, böylece TF-IDF sadece train'e fit ediliyor.
+- İki kernel için de SVC kullanıyoruz ki tek fark kernel olsun.
+- GridSearchCV, 5-fold StratifiedKFold, scoring f1_macro.
+- OvR/OvO için OneVsRestClassifier ve OneVsOneClassifier.
+- Bakılacaklar: accuracy, macro-F1, classification report, confusion matrix, eğitim/tahmin süresi.
 
-## Ortak Fonksiyonlar
+## Fonksiyonlar
 
 ```python
-# src/data.py (İrem)
-load_dataset(data_dir="data/raw")            # DataFrame: text, label
+# data.py
+load_dataset(data_dir="data/raw")
 remove_duplicates(df)
-split_data(df, test_size=0.2, random_state=42)  # X_train, X_test, y_train, y_test
+split_data(df, test_size=0.2, random_state=42)
 
-# src/preprocessing.py (Betül)
+# preprocessing.py
 clean_text(text)
-build_tfidf()                                # TfidfVectorizer
+build_tfidf()
 
-# src/evaluate.py (Betül)
-evaluate_model(y_true, y_pred)               # accuracy, macro_f1
+# evaluate.py
+evaluate_model(y_true, y_pred)
 plot_confusion_matrix(y_true, y_pred, labels, title, save_path=None)
+
+# linear_svm.py / rbf_svm.py
+run_experiment(X_train, X_test, y_train, y_test)  # results, best_model
+# results: ovr ve ovo için birer dict
+# (model, strategy, best_params, accuracy, macro_f1, train_time, predict_time)
 ```
 
-## Çalışma Düzeni
+main.py sonuçları `results/` klasörüne, modelleri `models/` klasörüne kaydediyor. Demo bu modelleri kullandığı için önce main.py çalıştırılmalı.
 
-- Çalışmaya başlamadan önce `git pull`.
-- Herkes yalnızca kendi dosyalarını değiştirir.
-- Push öncesi: `git pull --rebase`, ardından `python -m pytest`; testler geçmeden push yapılmaz.
-- Notebook'lar baştan sona çalışır durumda commit edilir.
+## Teslim (30 Aralık, LMS)
 
-## İlerleme Kaydı
+- Repo public olmalı, README ve requirements.txt kökte olmalı.
+- venv, cache ve model dosyaları repoya girmemeli.
+- Yollar göreli olmalı.
+- README'de Python sürümü, kurulum ve `python main.py` olmalı.
+- Teslimden önce repoyu baştan klonlayıp README'ye göre çalıştırıp deneyeceğiz.
 
-| Tarih | Kişi | Yapılan |
+## Git
+
+- Başlamadan önce `git pull`.
+- Sadece kendi dosyalarımızı değiştiriyoruz.
+- Push'tan önce `git pull --rebase` ve `python -m pytest`.
+- Yeni paket lazım olursa requirements.txt'ye Betül ekliyor.
+
+## Yapılanlar
+
+| Tarih | Kim | Ne yapıldı |
 |---|---|---|
-| 03.12.2026 | Betül | Proje klasör yapısı ve ham veri eklendi |
-| 15.12.2026 | Betül | Bağımlılıklar ve görev dağılımı eklendi |
-| 15.12.2026 | İrem | Veri okuma, kopya temizliği ve train/test bölme (`src/data.py`) ile testleri eklendi |
-| 15.12.2026 | Betül | Metin temizleme ve TF-IDF ayarları (`src/preprocessing.py`) ile testleri eklendi |
+| 03.12.2026 | Betül | Proje yapısı ve veri eklendi |
+| 15.12.2026 | Betül | requirements ve görev dağılımı eklendi |
+| 15.12.2026 | İrem | data.py ve testleri eklendi |
+| 15.12.2026 | Betül | preprocessing.py ve testleri eklendi |
+| 15.12.2026 | Betül | evaluate.py ve testleri eklendi, plan teslim koşullarına göre güncellendi |
