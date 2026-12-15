@@ -30,7 +30,7 @@ Komutlar proje klasöründen çalıştırılmalı.
 python main.py
 ```
 
-Linear ve RBF modellerini eğitip test eder (bizde yaklaşık 4 dakika sürdü). Sonuçlar `results/` klasörüne, modeller `models/` klasörüne kaydedilir.
+Linear ve RBF modellerini eğitip test eder (bilgisayara göre 4–10 dakika sürüyor). Sonuçlar `results/` klasörüne, modeller `models/` klasörüne kaydedilir.
 
 Demo (önce `main.py` çalıştırılmış olmalı):
 
