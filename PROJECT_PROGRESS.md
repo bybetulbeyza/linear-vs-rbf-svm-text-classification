@@ -27,7 +27,7 @@ Herkes kendi tablosunu güncelliyor.
 | Metin temizleme, TF-IDF | `src/preprocessing.py`, `tests/test_preprocessing.py` | bitti |
 | Metrikler, confusion matrix | `src/evaluate.py`, `tests/test_evaluate.py` | bitti |
 | RBF SVM (C ve gamma araması, OvR/OvO) | `src/rbf_svm.py`, `tests/test_rbf_svm.py` | bitti |
-| Demo (Streamlit) | `app/app.py` | |
+| Demo (Streamlit) | `app/app.py` | bitti |
 | README | `README.md` | |
 | Rapor: TF-IDF, SVM/RBF teorisi, metrikler, sonuç | | |
 
@@ -95,3 +95,4 @@ main.py sonuçları `results/` klasörüne, modelleri `models/` klasörüne kayd
 | 15.12.2026 | Betül | rbf_svm.py ve testleri eklendi |
 | 15.12.2026 | İrem | linear_svm.py ve testleri eklendi |
 | 15.12.2026 | İrem | main.py eklendi |
+| 15.12.2026 | Betül | Streamlit demo eklendi, requirements güncellendi |
