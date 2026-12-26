@@ -47,6 +47,12 @@ Testler:
 python -m pytest
 ```
 
+Notebook'lar (`02_comparison` için önce `main.py` çalıştırılmış olmalı):
+
+```bash
+jupyter notebook notebooks/
+```
+
 ## Proje yapısı
 
 ```
