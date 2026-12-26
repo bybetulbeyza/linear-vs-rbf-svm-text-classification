@@ -66,7 +66,11 @@ Demo arayüzü (önce `main.py` çalıştırılmış olmalı):
 streamlit run app/app.py
 ```
 
-Tarayıcıda `http://localhost:8501` adresi açılır; İngilizce bir haber metni girilince iki modelin tahmini gösterilir.
+Tarayıcıda `http://localhost:8501` adresi açılır. Metin kutusuna İngilizce bir haber yapıştırıp "Tahmin et" düğmesine basınca iki modelin tahmini gösterilir. Denemek için örnek bir haber (beklenen tahmin: sport):
+
+```text
+Arsenal beat Chelsea 2-1 in a thrilling Premier League match, with the striker scoring twice in the second half.
+```
 
 Testler:
 
