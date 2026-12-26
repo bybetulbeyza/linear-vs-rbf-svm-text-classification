@@ -38,3 +38,6 @@ htmlcov/
 # Temporary files
 *.log
 *.tmp
+
+# Office geçici dosyaları
+~$*

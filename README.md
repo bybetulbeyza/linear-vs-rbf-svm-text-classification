@@ -2,10 +2,13 @@
 
 BBC haber veri setindeki metinleri 5 sınıfa (business, entertainment, politics, sport, tech) ayırıyoruz. Linear ve RBF kernel SVM'i, ayrıca OvR ve OvO stratejilerini karşılaştırıyoruz.
 
+İstinye Üniversitesi, MTH016 Akıllı Bilgi Erişim Sistemleri ve Metin Analitiği dersi projesi.
+
 ## Gereksinimler
 
-- Python 3.11+ (3.13 ve 3.14 ile denendi)
+- Python 3.11+ (3.11, 3.13 ve 3.14 ile denendi)
 - Harici sistem bağımlılığı yok
+- Ortam değişkeni veya API anahtarı gerekmiyor
 
 ## Kurulum
 
@@ -30,7 +33,7 @@ Komutlar proje klasöründen çalıştırılmalı.
 python main.py
 ```
 
-Linear ve RBF modellerini eğitip test eder (bilgisayara göre 4–10 dakika sürüyor). Sonuçlar `results/` klasörüne, modeller `models/` klasörüne kaydedilir.
+Linear ve RBF modellerini eğitip test eder (bilgisayara göre 4–15 dakika sürüyor). Sonuçlar `results/` klasörüne, modeller `models/` klasörüne kaydedilir.
 
 Demo (önce `main.py` çalıştırılmış olmalı):
 
@@ -70,4 +73,7 @@ tests/                testler
 
 ## Ekip
 
-İrem Yılmaz, Betül Beyza Demirel
+| Öğrenci No | Ad Soyad |
+|---|---|
+| 2309011122 | İrem Yılmaz |
+| 2309011029 | Betül Beyza Demirel |
