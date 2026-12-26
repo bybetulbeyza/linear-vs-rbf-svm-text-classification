@@ -1,45 +1,72 @@
 # Linear vs RBF SVM ile Metin Sınıflandırma
 
-BBC haber veri setindeki metinleri 5 sınıfa (business, entertainment, politics, sport, tech) ayırıyoruz. Linear ve RBF kernel SVM'i, ayrıca OvR ve OvO stratejilerini karşılaştırıyoruz.
+BBC haber veri setindeki metinleri 5 sınıfa (business, entertainment, politics, sport, tech) ayırıyoruz. Metinler TF-IDF ile vektörleştiriliyor; Linear ve RBF kernel SVM'i, ayrıca çok sınıflı problem için OvR ve OvO stratejilerini karşılaştırıyoruz. Proje bir Streamlit demo arayüzü de içeriyor.
 
 İstinye Üniversitesi, MTH016 Akıllı Bilgi Erişim Sistemleri ve Metin Analitiği dersi projesi.
 
-## Gereksinimler
+## Ön Koşullar
 
-- Python 3.11+ (3.11, 3.13 ve 3.14 ile denendi)
-- Harici sistem bağımlılığı yok
-- Ortam değişkeni veya API anahtarı gerekmiyor
+- **Python:** `3.11` veya üzeri (3.11, 3.13 ve 3.14 ile denendi)
+- **Git:** Depoyu klonlamak için kurulu olmalıdır
+- **Ek Sistem Bağımlılıkları:** Yok
 
 ## Kurulum
 
-```bash
-git clone https://github.com/bybetulbeyza/linear-vs-rbf-svm-text-classification.git
-cd linear-vs-rbf-svm-text-classification
+1. Depoyu klonlayın ve proje dizinine girin:
+   ```bash
+   git clone https://github.com/bybetulbeyza/linear-vs-rbf-svm-text-classification.git
+   cd linear-vs-rbf-svm-text-classification
+   ```
 
-python -m venv .venv
-source .venv/bin/activate      # Windows: .venv\Scripts\activate
-pip install -r requirements.txt
-```
+2. Sanal ortam oluşturun ve aktifleştirin:
+   ```bash
+   python -m venv .venv
+   ```
+   - **Linux / macOS:**
+     ```bash
+     source .venv/bin/activate
+     ```
+   - **Windows (PowerShell):**
+     ```bash
+     .venv\Scripts\Activate.ps1
+     ```
 
-## Veri
+3. Gerekli Python paketlerini yükleyin:
+   ```bash
+   pip install --upgrade pip
+   pip install -r requirements.txt
+   ```
 
-Veri seti repoda `data/raw/` klasöründe, ayrıca indirmeye gerek yok. Kaynak: http://mlg.ucd.ie/datasets/bbc.html
+4. Ortam değişkenleri: Gerekmiyor. Proje API anahtarı veya `.env` dosyası kullanmıyor.
+
+## Veri ve Model Hazırlığı
+
+- Veri seti repoda `data/raw/` klasöründe, ayrıca indirmeye gerek yok (kaynak: http://mlg.ucd.ie/datasets/bbc.html).
+- Ayrı bir veri hazırlama betiği yok; kopyaların silinmesi ve train/test bölmesi `main.py` içinde yapılıyor.
+- Model dosyaları repoda yok, `main.py` çalıştırıldığında `models/` klasörüne kaydediliyor.
 
 ## Çalıştırma
 
 Komutlar proje klasöründen çalıştırılmalı.
 
+Deneyi çalıştırmak için:
+
 ```bash
 python main.py
 ```
 
-Linear ve RBF modellerini eğitip test eder (bilgisayara göre 4–15 dakika sürüyor). Sonuçlar `results/` klasörüne, modeller `models/` klasörüne kaydedilir.
+Beklenen çıktı (bilgisayara göre 4–15 dakika sürüyor):
+- Konsolda her model için classification report ve sonuç tablosu
+- `results/results.csv`, `results/*_confusion_matrix.png`, `results/*_classification_report.txt`
+- `models/linear_svm.joblib`, `models/rbf_svm.joblib`
 
-Demo (önce `main.py` çalıştırılmış olmalı):
+Demo arayüzü (önce `main.py` çalıştırılmış olmalı):
 
 ```bash
 streamlit run app/app.py
 ```
+
+Tarayıcıda `http://localhost:8501` adresi açılır; İngilizce bir haber metni girilince iki modelin tahmini gösterilir.
 
 Testler:
 
@@ -53,19 +80,30 @@ Notebook'lar (`02_comparison` için önce `main.py` çalıştırılmış olmalı
 jupyter notebook notebooks/
 ```
 
-## Proje yapısı
+## Proje Yapısı
 
-```
-main.py               deneyi çalıştırır
-app/app.py            streamlit demo
-src/data.py           veri okuma, kopyaları silme, train/test split
-src/preprocessing.py  metin temizleme, tf-idf
-src/evaluate.py       metrikler, confusion matrix
-src/svm_experiment.py iki kernel için ortak grid search
-src/linear_svm.py     linear svm parametreleri
-src/rbf_svm.py        rbf svm parametreleri
-notebooks/            eda ve karşılaştırma
-tests/                testler
+```text
+linear-vs-rbf-svm-text-classification/
+├── README.md
+├── requirements.txt
+├── .gitignore
+├── main.py                  # deneyi çalıştırır
+├── app/
+│   └── app.py               # streamlit demo
+├── data/
+│   └── raw/                 # veri seti (5 sınıf klasörü)
+├── notebooks/
+│   ├── 01_eda.ipynb         # veri analizi
+│   └── 02_comparison.ipynb  # linear - rbf karşılaştırması
+├── results/                 # main.py ve notebook çıktıları
+├── src/
+│   ├── data.py              # veri okuma, kopyaları silme, train/test split
+│   ├── preprocessing.py     # metin temizleme, tf-idf
+│   ├── evaluate.py          # metrikler, confusion matrix
+│   ├── svm_experiment.py    # iki kernel için ortak grid search
+│   ├── linear_svm.py        # linear svm parametreleri
+│   └── rbf_svm.py           # rbf svm parametreleri
+└── tests/                   # pytest testleri
 ```
 
 ## Sonuçlar
