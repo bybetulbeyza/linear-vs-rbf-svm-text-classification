@@ -78,6 +78,8 @@ Testler:
 python -m pytest
 ```
 
+Testler, veri hazırlama, ön işleme, değerlendirme ve model fonksiyonlarının beklendiği gibi çalıştığını ve kodda hata olup olmadığını kontrol etmek amacıyla, yapay zeka desteğiyle hazırlanmıştır. Ayrıca projeyi değerlendirecek kişinin, kurulumdan sonra uzun süren deneyi çalıştırmadan kodun doğru çalıştığını kısa sürede doğrulayabilmesi için eklenmiştir.
+
 Notebook'lar (`02_comparison` için önce `main.py` çalıştırılmış olmalı):
 
 ```bash
